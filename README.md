@@ -1,28 +1,28 @@
-# Coin Collector 2D
+# Coin Collector 2D (MakeCode Arcade)
 
-A fast-paced 2D arcade game built with **Microsoft MakeCode Arcade** using **Python**. Control the hero character, navigate the screen, and collect as many randomly spawning coins as possible to rack up a high score.
+A classic 2D arcade coin-collection game built using Python in Microsoft MakeCode Arcade. Explore a sunny grassy field set against a city skyline, collect golden coins to boost your score, and dodge the bouncing skull enemy!
 
-## 🎮 Gameplay & Features
-* **Smooth 2D Movement:** Move the hero sprite across the screen using the arrow keys or `WASD`.
-* **Screen Boundary Lock:** Keeps the player character inside the playable screen area at all times.
-* **Dynamic Coin Spawning:** Coins appear at random coordinates on the screen every time one is collected.
-* **Real-Time Scoring:** Overlapping with a coin automatically increases the player's score.
+## 🎮 Play Online
+Play the latest version directly in your web browser via GitHub Pages:
+👉 **[Play Coin Collector 2D](https://kevinryu-hernandez.github.io/makecode-coin-collector/)**
 
-## 🕹️ Controls
-* **Move Up / Down / Left / Right:** Arrow Keys or `W` `A` `S` `D`
+## ✨ Features
+* **Smooth 4-Directional Movement:** Responsive hero controls constrained within the screen boundaries.
+* **Dynamic Golden Coin Spawning:** Coins randomly respawn across the map every time they are collected.
+* **Bouncing Skull Enemy:** A patrolling skull obstacle that bounces off screen edges to challenge your reflexes.
+* **Score & Health System:** Real-time score tracking and life management when colliding with the skull enemy.
+* **Vibrant City & Field Pixel Art:** Custom pixel-art sprites featuring a brown-haired hero, golden coin, floating skull, and a bright daytime cityscape with green grass.
+
+## 🕹️ How to Play
+* **Move:** Use the **Arrow Keys** or **WASD** (or the on-screen D-pad on mobile devices).
+* **Objective:** Collect as many golden coins as possible while avoiding the bouncing skull enemy.
 
 ## 🛠️ Built With
-* [Microsoft MakeCode Arcade](https://makecode.com)
-* Python (MakeCode Python editor)
+* **Language:** Python (MakeCode Static Python)
+* **Platform:** [Microsoft MakeCode Arcade](https://makecode.com)
+* **Version Control & Hosting:** GitHub & GitHub Pages
 
-## 🚀 How to Play
-1. Play directly in your browser via [GitHub Pages](https://github.io) or open the repository in [Microsoft MakeCode Arcade](https://makecode.com).
-2. Use the on-screen simulator or your keyboard to move the hero sprite.
-3. Collide with the coins to increase your score.
-
-## 🎯 Learning Objectives
-This project was developed to practice core 2D game programming concepts in Python, including:
-* Creating custom `SpriteKind` classes (`Hero` and `Coin`)
-* Handling player velocity and controller input
-* Implementing overlap/collision detection events
-* Managing game state and score variables
+## 🚀 Future Improvements
+* Add sound effects for collecting coins and colliding with the enemy.
+* Increase the skull enemy's speed as the player's score gets higher.
+* Introduce power-ups such as temporary shields or bonus coins.
