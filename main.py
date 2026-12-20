@@ -5,24 +5,26 @@ class SpriteKind:
 
     # 1. Create the player sprite using SpriteKind (Hero)
     player_sprite = sprites.create(img("""
-        . . . . . f f f f f f . . . . .
-        . . . f f e e e e f 2 f . . . .
-        . . f f e e e e f 2 2 2 f . . .
-        . . f e e e f f e e e e f . . .
-        . . f f f f e e 2 2 2 2 e f . .
-        . . f e 2 2 2 f f f f e 2 f . .
-        . f f f f f f f e e e f f f . .
-        . f f e 4 4 e b f 4 4 e e f . .
-        . f e e 4 d 4 1 f d d e f . . .
-        . . f e e e e e d d d f . . . .
-        . . . . f 4 d d e 4 e f . . . .
-        . . . . f e d d e 2 2 f . . . .
-        . . . f f f e e f 5 5 f f . . .
-        . . . f f f f f f f f f f . . .
-        . . . . f f . . . f f f . . . .
+    . . . . . . f f f f . . . . . .
+    . . . . f f f 2 2 f f f . . . .
+    . . . f f f 2 2 2 2 f f f . . .
+    . . f f f e e e e e e f f f . .
+    . . f f e 2 2 2 2 2 2 e e f . .
+    . . f e 2 f f f f f f 2 e f . .
+    . . f f f f e e e e f f f f . .
+    . f f e f b f 4 4 f b f e f f .
+    . f e e 4 1 f d d f 1 4 e e f .
+    . . f e e d d d d d d e e f . .
+    . . . f e e 4 4 4 4 e e f . . .
+    . . e 4 f 2 2 2 2 2 2 f 4 e . .
+    . . 4 d f 2 2 2 2 2 2 f d 4 . .
+    . . 4 4 f 4 4 5 5 4 4 f 4 4 . .
+    . . . . . f f f f f f . . . . .
+    . . . . . f f . . f f . . . . .
     """), SpriteKind.Hero)
     controller.move_sprite(player_sprite)
     player_sprite.set_stay_in_screen(True)
+    player_sprite.set_position(randint(2, 5), randint(60, 80))
 
     # 2. Create sprite Coin (Coin)
     coin_sprite = sprites.create(img("""
@@ -196,4 +198,12 @@ bb77bb77b77bb77bbb77b77bbbb77b7b77b7777bbb77bb77b77bb77bbb77b77bbbb77b7b77b7777b
 7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
 7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
 """))
-# v2
+
+info.set_life(3)
+
+def on_hit_enemy(sprite, otherSprite):
+    info.change_life_by(-1)
+    scene.camera_shake(4, 200)
+    music.ba_ding.play()
+    otherSprite.set_position(randint(15, 145), randint(15, 105))
+sprites.on_overlap(SpriteKind.Hero, SpriteKind.Enemy, on_hit_enemy)
