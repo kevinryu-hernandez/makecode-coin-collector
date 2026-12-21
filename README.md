@@ -1,28 +1,29 @@
 # Coin Collector 2D (MakeCode Arcade)
 
-A classic 2D arcade coin-collection game built using Python in Microsoft MakeCode Arcade. Explore a sunny grassy field set against a city skyline, collect golden coins to boost your score, and dodge the bouncing skull enemy!
+A classic multi-level 2D arcade coin-collection game built using Python in Microsoft MakeCode Arcade, developed by **Kevin Ryu Hernandez**. Explore a sunny grassy field with a city skyline in Level 1, dodge the bouncing skull enemy, and advance to Level 2 to chase moving golden coins across a new scenic backdrop!
 
 ## 🎮 Play Online
 Play the latest version directly in your web browser via GitHub Pages:
 👉 **[Play Coin Collector 2D](https://kevinryu-hernandez.github.io/makecode-coin-collector/)**
 
+## 🆕 What's New (v0.2.0)
+* **Level 1 to Level 2 Progression:** Added an automatic 15-second survival countdown in Level 1 that transitions smoothly into Level 2.
+* **Level 2 Moving Coin Challenge:** Removed the skull enemy in Level 2 and introduced bouncing golden coins (`velocity: 45, 40`) that move across the screen.
+* **Custom Title & Level Splash Screens:** Added sequential English splash prompts (`COIN COLLECTOR 2D`, `LEVEL 1: Avoid the Enemy!`, and `LEVEL 2: Catch the moving coins!`).
+* **New Level 2 Scenic Background:** Added a dedicated custom pixel-art scene background when entering Level 2.
+
 ## ✨ Features
 * **Smooth 4-Directional Movement:** Responsive hero controls constrained within the screen boundaries.
 * **Dynamic Golden Coin Spawning:** Coins randomly respawn across the map every time they are collected.
-* **Bouncing Skull Enemy:** A patrolling skull obstacle that bounces off screen edges to challenge your reflexes.
-* **Score & Health System:** Real-time score tracking and life management when colliding with the skull enemy.
-* **Vibrant City & Field Pixel Art:** Custom pixel-art sprites featuring a brown-haired hero, golden coin, floating skull, and a bright daytime cityscape with green grass.
+* **Bouncing Skull Enemy (Level 1):** A patrolling skull obstacle that bounces off screen edges to challenge your reflexes.
+* **Score, Timer & Health System:** Real-time score tracking, 15-second level countdown, and a 3-life system with sound effects and camera shake on enemy collisions.
+* **Vibrant Multi-Scene Pixel Art:** Custom pixel-art sprites featuring a brown-haired hero, golden coin, floating skull, daytime cityscape, and Level 2 scenic background.
 
-## 🕹️ How to Play
-* **Move:** Use the **Arrow Keys** or **WASD** (or the on-screen D-pad on mobile devices).
-* **Objective:** Collect as many golden coins as possible while avoiding the bouncing skull enemy.
+## 🕹️ Controls
+* **Move Hero:** Arrow Keys or `W` `A` `S` `D` (D-Pad)
+* **Confirm / Start Level:** `Space`, `Z`, or `Enter` (`A` Button)
 
 ## 🛠️ Built With
-* **Language:** Python (MakeCode Static Python)
-* **Platform:** [Microsoft MakeCode Arcade](https://makecode.com)
-* **Version Control & Hosting:** GitHub & GitHub Pages
-
-## 🚀 Future Improvements
-* Add sound effects for collecting coins and colliding with the enemy.
-* Increase the skull enemy's speed as the player's score gets higher.
-* Introduce power-ups such as temporary shields or bonus coins.
+* [Microsoft MakeCode Arcade](https://makecode.com)
+* Python (MakeCode Static Python)
+* GitHub Pages (for live web deployment)

@@ -1,6 +1,6 @@
 {
-    "name": "Coin Collector 2D",
-    "version": "0.0.1",
+    "name": "Coin Collector 2D - Copy",
+    "version": "0.1.0",
     "description": "",
     "dependencies": {
         "device": "*"
