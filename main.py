@@ -1,37 +1,3 @@
-def on_on_overlap(sprite, otherSprite):
-    info.change_life_by(-1)
-    scene.camera_shake(4, 200)
-    music.zapped.play()
-    otherSprite.set_position(randint(15, 145), randint(15, 105))
-sprites.on_overlap(SpriteKind.Hero, SpriteKind.enemy, on_on_overlap)
-
-# 3. Increase score when Hero touches Coin
-
-def on_on_overlap2(sprite2, otherSprite2):
-    info.change_score_by(1)
-    music.ba_ding.play()
-    otherSprite2.set_position(randint(10, 150), randint(10, 110))
-sprites.on_overlap(SpriteKind.Hero, SpriteKind.Coin, on_on_overlap2)
-
-def on_countdown_end():
-    global level
-    if level == 1:
-        level = 2
-        music.power_up.play()
-        game.splash("LEVEL 2", "Catch The Moving Coins!")
-        scene.set_background_image(bg_level2)
-        sprites.destroy(enemy_sprite)
-        for coin in sprites.all_of_kind(SpriteKind.Coin):
-            coin.set_velocity(45, 40)
-            coin.set_bounce_on_wall(True)
-        info.start_countdown(20)
-    else:
-        game.over(True)
-info.on_countdown_end(on_countdown_end)
-
-level = 0
-bg_level2: Image = None
-enemy_sprite: Sprite = None
 @namespace
 class SpriteKind:
     Hero = SpriteKind.create()
@@ -59,7 +25,8 @@ class SpriteKind:
     controller.move_sprite(SpriteKind.player_sprite)
     SpriteKind.player_sprite.set_stay_in_screen(True)
     SpriteKind.player_sprite.set_position(randint(2, 5), randint(60, 80))
-    # 2. Create sprite Coin (Coin)
+
+# 2. Create sprite Coin (Coin)
     coin_sprite = sprites.create(img("""
             . . . b b b . .
             . . b 5 5 5 b .
@@ -72,6 +39,22 @@ class SpriteKind:
             """),
         SpriteKind.Coin)
     SpriteKind.coin_sprite.set_position(randint(10, 150), randint(10, 110))
+
+def on_on_overlap(sprite, otherSprite):
+    info.change_life_by(-1)
+    scene.camera_shake(4, 200)
+    music.zapped.play()
+    otherSprite.set_position(randint(15, 145), randint(15, 105))
+sprites.on_overlap(SpriteKind.Hero, SpriteKind.enemy, on_on_overlap)
+
+# 3. Increase score when Hero touches Coin
+
+def on_on_overlap2(sprite2, otherSprite2):
+    info.change_score_by(1)
+    music.ba_ding.play()
+    otherSprite2.set_position(randint(10, 150), randint(10, 110))
+sprites.on_overlap(SpriteKind.Hero, SpriteKind.Coin, on_on_overlap2)
+
 enemy_sprite = sprites.create(img("""
         ........................
         ........................
@@ -224,7 +207,16 @@ scene.set_background_image(img("""
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     """))
+
 info.set_life(3)
+
+def on_hit_enemy(sprite, othersprite):
+    info.change_life_by(-1)
+    scene.camera_shake(4, 200)
+    music.zapped.play()
+    othersprite.set_position(randint(15, 145), randint(15, 105))
+sprites.on_overlap(SpriteKind.Hero, SpriteKind.Enemy, on_hit_enemy)
+
 bg_level2 = img("""
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
@@ -347,7 +339,33 @@ bg_level2 = img("""
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     """)
+
 game.splash("COIN COLLECTOR 2D")
 game.splash("LEVEL 1", "Avoid The Enemy!")
 level = 1
 info.start_countdown(15)
+
+def on_countdown_end():
+    global level
+    if level == 1:
+        level = 2
+        music.power_up.play()
+        game.splash("LEVEL 2", "Catch The Moving Coins!")
+        scene.set_background_image(bg_level2)
+        sprites.destroy(enemy_sprite)
+        for coin in sprites.all_of_kind(SpriteKind.Coin):
+            coin.set_velocity(45, 40)
+            coin.set_bounce_on_wall(True)
+        info.start_countdown(20)
+    else:
+        game.over(True)
+
+info.on_countdown_end(on_countdown_end)
+
+#level = 0
+#bg_level2: Image = None
+#enemy_sprite: Sprite = None
+
+    
+
+

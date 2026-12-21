@@ -1,36 +1,3 @@
-sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_on_overlap(sprite: Sprite, otherSprite: Sprite) {
-    info.changeLifeBy(-1)
-    scene.cameraShake(4, 200)
-    music.zapped.play()
-    otherSprite.setPosition(randint(15, 145), randint(15, 105))
-})
-//  3. Increase score when Hero touches Coin
-sprites.onOverlap(SpriteKind.Hero, SpriteKind.Coin, function on_on_overlap2(sprite2: Sprite, otherSprite2: Sprite) {
-    info.changeScoreBy(1)
-    music.baDing.play()
-    otherSprite2.setPosition(randint(10, 150), randint(10, 110))
-})
-info.onCountdownEnd(function on_countdown_end() {
-    
-    if (level == 1) {
-        level = 2
-        music.powerUp.play()
-        game.splash("LEVEL 2", "Catch The Moving Coins!")
-        scene.setBackgroundImage(bg_level2)
-        sprites.destroy(enemy_sprite)
-        for (let coin of sprites.allOfKind(SpriteKind.Coin)) {
-            coin.setVelocity(45, 40)
-            coin.setBounceOnWall(true)
-        }
-        info.startCountdown(20)
-    } else {
-        game.over(true)
-    }
-    
-})
-let level = 0
-let bg_level2 : Image = null
-let enemy_sprite : Sprite = null
 namespace SpriteKind {
     export const Hero = SpriteKind.create()
     export const Coin = SpriteKind.create()
@@ -70,7 +37,19 @@ namespace SpriteKind {
     SpriteKind.coin_sprite.setPosition(randint(10, 150), randint(10, 110))
 }
 
-enemy_sprite = sprites.create(img`
+sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_on_overlap(sprite: Sprite, otherSprite: Sprite) {
+    info.changeLifeBy(-1)
+    scene.cameraShake(4, 200)
+    music.zapped.play()
+    otherSprite.setPosition(randint(15, 145), randint(15, 105))
+})
+//  3. Increase score when Hero touches Coin
+sprites.onOverlap(SpriteKind.Hero, SpriteKind.Coin, function on_on_overlap2(sprite2: Sprite, otherSprite2: Sprite) {
+    info.changeScoreBy(1)
+    music.baDing.play()
+    otherSprite2.setPosition(randint(10, 150), randint(10, 110))
+})
+let enemy_sprite = sprites.create(img`
         ........................
         ........................
         ........................
@@ -222,7 +201,13 @@ scene.setBackgroundImage(img`
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     `)
 info.setLife(3)
-bg_level2 = img`
+sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_hit_enemy(sprite: Sprite, othersprite: Sprite) {
+    info.changeLifeBy(-1)
+    scene.cameraShake(4, 200)
+    music.zapped.play()
+    othersprite.setPosition(randint(15, 145), randint(15, 105))
+})
+let bg_level2 = img`
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
@@ -346,5 +331,23 @@ bg_level2 = img`
     `
 game.splash("COIN COLLECTOR 2D")
 game.splash("LEVEL 1", "Avoid The Enemy!")
-level = 1
+let level = 1
 info.startCountdown(15)
+info.onCountdownEnd(function on_countdown_end() {
+    
+    if (level == 1) {
+        level = 2
+        music.powerUp.play()
+        game.splash("LEVEL 2", "Catch The Moving Coins!")
+        scene.setBackgroundImage(bg_level2)
+        sprites.destroy(enemy_sprite)
+        for (let coin of sprites.allOfKind(SpriteKind.Coin)) {
+            coin.setVelocity(45, 40)
+            coin.setBounceOnWall(true)
+        }
+        info.startCountdown(20)
+    } else {
+        game.over(true)
+    }
+    
+})
