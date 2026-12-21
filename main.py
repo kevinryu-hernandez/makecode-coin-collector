@@ -42,7 +42,6 @@ class SpriteKind:
 # 3. Increase score when Hero touches Coin
 def on_overlap(sprite, otherSprite):
      info.change_score_by(1)
-     music.ba_ding.play()
      otherSprite.set_position(randint(10, 150), randint(10, 110))
 
 sprites.on_overlap(SpriteKind.Hero, SpriteKind.Coin, on_overlap )
