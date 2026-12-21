@@ -1,30 +1,29 @@
-# Coin Collector 2D
+# Coin Collector 2D (MakeCode Arcade)
 
-A 2D arcade coin-collection game built using Python in **Microsoft MakeCode Arcade**. Control the hero across a city backdrop to collect as many coins as possible while dodging winged enemies!
+A classic multi-level 2D arcade coin-collection game built using Python in Microsoft MakeCode Arcade, developed by **Kevin Ryu Hernandez**. Explore a sunny grassy field with a city skyline in Level 1, dodge the bouncing skull enemy, and advance to Level 2 to chase moving golden coins across a new scenic backdrop!
 
 ## 🎮 Play Online
-👉 **[Play Coin Collector 2D Here](https://kevinryu-hernandez.github.io/makecode-coin-collector/)**
+Play the latest version directly in your web browser via GitHub Pages:
+👉 **[Play Coin Collector 2D](https://kevinryu-hernandez.github.io/makecode-coin-collector/)**
 
-## ✨ Features (v0.1.0)
-- **Player Movement:** Smooth 4-directional movement constrained within screen boundaries.
-- **Dynamic Coin Spawning:** Coins randomly reposition across the screen every time they are collected.
-- **Real-Time Score Tracking:** Score counter increases automatically with each coin collected.
-- **Enemy & Life System:** Players start with **3 lives** (displayed as hearts in the top-left corner). Colliding with an enemy reduces life by 1 and repositions the enemy.
-- **Audio & Visual Feedback:** Plays sound effects (`ba_ding`) and triggers a camera shake upon enemy collision.
-- **Custom City Background:** Built with a pixel-art cityscape background.
+## 🆕 What's New (v0.2.0)
+* **Level 1 to Level 2 Progression:** Added an automatic 15-second survival countdown in Level 1 that transitions smoothly into Level 2.
+* **Level 2 Moving Coin Challenge:** Removed the skull enemy in Level 2 and introduced bouncing golden coins (`velocity: 45, 40`) that move across the screen.
+* **Custom Title & Level Splash Screens:** Added sequential English splash prompts (`COIN COLLECTOR 2D`, `LEVEL 1: Avoid the Enemy!`, and `LEVEL 2: Catch the moving coins!`).
+* **New Level 2 Scenic Background:** Added a dedicated custom pixel-art scene background when entering Level 2.
 
-## 🕹️ How to Play
-1. Open the **[live game link](https://kevinryu-hernandez.github.io/makecode-coin-collector/)**.
-2. Use the **Arrow Keys**, **WASD**, or the **on-screen D-pad** to move the Hero.
-3. Touch the **Coins** to earn points.
-4. Avoid the **Enemy**—losing all **3 lives** triggers a Game Over!
+## ✨ Features
+* **Smooth 4-Directional Movement:** Responsive hero controls constrained within the screen boundaries.
+* **Dynamic Golden Coin Spawning:** Coins randomly respawn across the map every time they are collected.
+* **Bouncing Skull Enemy (Level 1):** A patrolling skull obstacle that bounces off screen edges to challenge your reflexes.
+* **Score, Timer & Health System:** Real-time score tracking, 15-second level countdown, and a 3-life system with sound effects and camera shake on enemy collisions.
+* **Vibrant Multi-Scene Pixel Art:** Custom pixel-art sprites featuring a brown-haired hero, golden coin, floating skull, daytime cityscape, and Level 2 scenic background.
+
+## 🕹️ Controls
+* **Move Hero:** Arrow Keys or `W` `A` `S` `D` (D-Pad)
+* **Confirm / Start Level:** `Space`, `Z`, or `Enter` (`A` Button)
 
 ## 🛠️ Built With
-- [Microsoft MakeCode Arcade](https://makecode.com)
-- Python (MakeCode Python / Static TypeScript)
-- GitHub Pages (for live web deployment)
-
-## 🚀 Future Improvements
-- [ ] Add a countdown timer to advance to **Level 2**
-- [ ] Increase enemy speed or spawn multiple enemies in higher levels
-- [ ] Add background music and coin-collection sound effects
+* [Microsoft MakeCode Arcade](https://makecode.com)
+* Python (MakeCode Static Python)
+* GitHub Pages (for live web deployment)
