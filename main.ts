@@ -40,6 +40,7 @@ namespace SpriteKind {
 //  3. Increase score when Hero touches Coin
 sprites.onOverlap(SpriteKind.Hero, SpriteKind.Coin, function on_overlap(sprite: Sprite, otherSprite: Sprite) {
     info.changeScoreBy(1)
+    music.baDing.play()
     otherSprite.setPosition(randint(10, 150), randint(10, 110))
 })
 let enemy_sprite = sprites.create(img`
