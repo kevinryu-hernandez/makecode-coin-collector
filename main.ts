@@ -37,12 +37,6 @@ namespace SpriteKind {
     SpriteKind.coin_sprite.setPosition(randint(10, 150), randint(10, 110))
 }
 
-sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_on_overlap(sprite: Sprite, otherSprite: Sprite) {
-    info.changeLifeBy(-1)
-    scene.cameraShake(4, 200)
-    music.zapped.play()
-    otherSprite.setPosition(randint(15, 145), randint(15, 105))
-})
 //  3. Increase score when Hero touches Coin
 sprites.onOverlap(SpriteKind.Hero, SpriteKind.Coin, function on_on_overlap2(sprite2: Sprite, otherSprite2: Sprite) {
     info.changeScoreBy(1)
@@ -201,11 +195,17 @@ scene.setBackgroundImage(img`
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
     `)
 info.setLife(3)
-sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_hit_enemy(sprite: Sprite, othersprite: Sprite) {
-    info.changeLifeBy(-1)
-    scene.cameraShake(4, 200)
-    music.zapped.play()
-    othersprite.setPosition(randint(15, 145), randint(15, 105))
+let invincible_until = 0
+sprites.onOverlap(SpriteKind.Hero, SpriteKind.Enemy, function on_hit_enemy(sprite: Sprite, otherSprite: Sprite) {
+    
+    if (game.runtime() > invincible_until) {
+        invincible_until = game.runtime() + 1500
+        info.changeLifeBy(-1)
+        scene.cameraShake(4, 200)
+        music.zapped.play()
+        otherSprite.setPosition(randint(15, 145), randint(15, 105))
+    }
+    
 })
 let bg_level2 = img`
     7777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777777
@@ -342,7 +342,7 @@ info.onCountdownEnd(function on_countdown_end() {
         scene.setBackgroundImage(bg_level2)
         sprites.destroy(enemy_sprite)
         for (let coin of sprites.allOfKind(SpriteKind.Coin)) {
-            coin.setVelocity(45, 40)
+            coin.setVelocity(40, 40)
             coin.setBounceOnWall(true)
         }
         info.startCountdown(20)
