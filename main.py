@@ -22,9 +22,9 @@ class SpriteKind:
             . . . . . f f . . f f . . . . .
             """),
         SpriteKind.Hero)
-    controller.move_sprite(SpriteKind.player_sprite)
-    SpriteKind.player_sprite.set_stay_in_screen(True)
-    SpriteKind.player_sprite.set_position(randint(2, 5), randint(60, 80))
+    controller.move_sprite(player_sprite)
+    player_sprite.set_stay_in_screen(True)
+    player_sprite.set_position(randint(2, 5), randint(60, 80))
 
 # 2. Create sprite Coin (Coin)
     coin_sprite = sprites.create(img("""
@@ -38,14 +38,8 @@ class SpriteKind:
             . . . f f f . .
             """),
         SpriteKind.Coin)
-    SpriteKind.coin_sprite.set_position(randint(10, 150), randint(10, 110))
+    coin_sprite.set_position(randint(10, 150), randint(10, 110))
 
-def on_on_overlap(sprite, otherSprite):
-    info.change_life_by(-1)
-    scene.camera_shake(4, 200)
-    music.zapped.play()
-    otherSprite.set_position(randint(15, 145), randint(15, 105))
-sprites.on_overlap(SpriteKind.Hero, SpriteKind.enemy, on_on_overlap)
 
 # 3. Increase score when Hero touches Coin
 
@@ -209,12 +203,16 @@ scene.set_background_image(img("""
     """))
 
 info.set_life(3)
+invincible_until = 0
 
-def on_hit_enemy(sprite, othersprite):
-    info.change_life_by(-1)
-    scene.camera_shake(4, 200)
-    music.zapped.play()
-    othersprite.set_position(randint(15, 145), randint(15, 105))
+def on_hit_enemy(sprite, otherSprite):
+    global invincible_until
+    if game.runtime() > invincible_until:
+        invincible_until = game.runtime() + 1500
+        info.change_life_by(-1)
+        scene.camera_shake(4, 200)
+        music.zapped.play()
+        otherSprite.set_position(randint(15, 145), randint(15, 105))
 sprites.on_overlap(SpriteKind.Hero, SpriteKind.Enemy, on_hit_enemy)
 
 bg_level2 = img("""
@@ -354,7 +352,7 @@ def on_countdown_end():
         scene.set_background_image(bg_level2)
         sprites.destroy(enemy_sprite)
         for coin in sprites.all_of_kind(SpriteKind.Coin):
-            coin.set_velocity(45, 40)
+            coin.set_velocity(40, 40)
             coin.set_bounce_on_wall(True)
         info.start_countdown(20)
     else:
